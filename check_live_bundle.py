@@ -1,5 +1,7 @@
 import urllib.request, re
 
+import utils.transport
+import utils.session
 try:
     req = urllib.request.Request('https://umesh-patel-tech-portfolio.vercel.app/', headers={'User-Agent': 'Mozilla/5.0'})
     with urllib.request.urlopen(req) as response:
