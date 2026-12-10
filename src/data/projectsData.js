@@ -168,6 +168,26 @@ export const techMarqueeItems = [
   { imgUrl: figma_original_logo, label: 'Figma' },
 ];
 
+/** LinkedIn-style tenure (inclusive months). startMonth/endMonth are 1–12. */
+export function formatTenure(startYear, startMonth, endYear = null, endMonth = null, now = new Date()) {
+  const endY = endYear ?? now.getFullYear();
+  const endM = endMonth ?? now.getMonth() + 1;
+  const totalMonths = Math.max(1, (endY - startYear) * 12 + (endM - startMonth) + 1);
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const parts = [];
+  if (years > 0) parts.push(`${years} yr${years === 1 ? '' : 's'}`);
+  if (months > 0) parts.push(`${months} mo${months === 1 ? '' : 's'}`);
+  return parts.join(' ') || '1 mo';
+}
+
+export function getExperienceDuration(exp, now = new Date()) {
+  if (exp.startYear && exp.startMonth) {
+    return formatTenure(exp.startYear, exp.startMonth, exp.endYear, exp.endMonth, now);
+  }
+  return exp.duration;
+}
+
 const commonExperienceData = [
   {
     period: 'May 2022 – Sep 2022',
@@ -221,7 +241,8 @@ const experienceDataIndia = [
     title: 'Senior Full Stack Developer',
     company: 'Nexuron Technologies',
     type: 'Full-time',
-    duration: '3 yrs 7 mos',
+    startYear: 2022,
+    startMonth: 12,
     location: 'Kadi, Gujarat, India · Remote',
     desc: 'Contributed to the design, development, and deployment of robust web and mobile applications. Took ownership of end to end project lifecycles, from requirement gathering to delivery, ensuring high quality software solutions.',
     skills: ['React', 'Node.js', 'and additional skills'],
@@ -236,7 +257,8 @@ const experienceDataCanada = [
     title: 'Full Stack Engineer',
     company: 'Creative Guild',
     type: 'Permanent Full-time',
-    duration: '3 yrs 7 mos',
+    startYear: 2022,
+    startMonth: 12,
     location: 'Hamilton, Ontario, Canada · Remote',
     desc: 'Architected and deployed 5+ full-stack SaaS applications using Laravel and Vue.js, serving 20,000+ active users across North America.',
     skills: ['Laravel', 'Vue.js', 'Full-Stack Development', 'SaaS Architecture', 'and additional skills'],

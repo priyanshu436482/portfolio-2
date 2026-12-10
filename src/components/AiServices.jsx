@@ -55,6 +55,22 @@ const services = [
     iconColor: 'text-[var(--accent-1)]',
     cta: 'Get a quote',
   },
+  {
+    title: 'AI Document Processing',
+    outcome: 'Extract, classify, and analyze information from PDFs, invoices, contracts, and business documents.',
+    icon: 'fa-solid fa-file-lines',
+    iconBg: 'bg-[#12284c14]',
+    iconColor: 'text-[#12284C]',
+    cta: 'Get a quote',
+  },
+  {
+    title: 'AI-Powered Predictive Analytics',
+    outcome: 'Turn business data into actionable insights with AI-driven forecasting, predictions, and intelligent reporting.',
+    icon: 'fa-solid fa-chart-line',
+    iconBg: 'bg-[#2fa84f14]',
+    iconColor: 'text-[#2fa84f]',
+    cta: 'Get a quote',
+  },
 ];
 
 export default function AiServices({ onOpenModal }) {

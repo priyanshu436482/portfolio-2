@@ -1,4 +1,21 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { REGION } from '../data/config';
+import { formatTenure } from '../data/projectsData';
+
+const currentRole =
+  REGION === 'canada'
+    ? {
+        title: 'Full Stack Engineer',
+        company: 'Creative Guild',
+        skills: 'Docker, AWS, Laravel, Vue.js',
+        summary: 'Architect & deploy full-stack SaaS apps',
+      }
+    : {
+        title: 'Senior Full Stack Developer',
+        company: 'Nexuron Technologies',
+        skills: 'React, Node.js, Full-Stack Development',
+        summary: 'Design, develop, and deploy web & mobile apps',
+      };
 
 const commands = {
   help: {
@@ -110,10 +127,10 @@ const commands = {
       '  \x1b[90m────────────\x1b[0m',
       '',
 
-      '  \x1b[37mFull Stack Engineer\x1b[0m',
-      '  \x1b[90mCreative Guild | Dec 2022 — Present\x1b[0m',
-      '  \x1b[90m  Architect & deploy full-stack SaaS apps\x1b[0m',
-      '  \x1b[90m  Skills: Docker, AWS, Laravel, Vue.js\x1b[0m',
+      `  \x1b[37m${currentRole.title}\x1b[0m`,
+      `  \x1b[90m${currentRole.company} | Dec 2022 — Present · ${formatTenure(2022, 12)}\x1b[0m`,
+      `  \x1b[90m  ${currentRole.summary}\x1b[0m`,
+      `  \x1b[90m  Skills: ${currentRole.skills}\x1b[0m`,
       '',
       '  \x1b[37mSolution Technology Architect\x1b[0m',
       '  \x1b[90mIT Path Solutions | May 2022 — Sep 2022\x1b[0m',
